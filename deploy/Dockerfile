@@ -34,10 +34,10 @@ RUN pnpm run build
 # Stage 3: Production runtime
 FROM base AS runner
 
-WORKDIR /home/node/app
+WORKDIR /home/node/web
 
-COPY --from=builder --chown=node:node /app/apps/web/.output /home/node/app/.output
-# COPY --from=builder --chown=node:node /app/packages/postgres/src/migrations /home/node/app/migrations
+COPY --from=builder --chown=node:node /app/apps/web/.output /home/node/web
+# COPY --from=builder --chown=node:node /app/packages/postgres/src/migrations /home/node/web/migrations
 
 USER node
 
@@ -46,4 +46,4 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-CMD ["node", ".output/server/index.mjs"]
+CMD ["node", "server/index.mjs"]
